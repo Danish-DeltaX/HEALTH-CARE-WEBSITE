@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ink: #0A0A0D;
+  --color-ink-soft: #3D404A;
+  --color-muted: #9296A3;
+  --color-muted-light: #B8BCC7;
+  --color-surface: #F4F5F7;
+  --color-surface-alt: #ECEEF2;
+  --color-line: #E6E8EE;
+  --color-violet: #8D83FF;
+  --color-violet-deep: #6E63F6;
+  --color-violet-soft: #B5AEFF;
+  --color-violet-mist: #EEEBFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0a0a0d;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #0a0a0d;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Smooth infinite editorial marquees */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-slow,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing halo for active timeline nodes */
+@keyframes halo-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.24);
+    opacity: 0.28;
+  }
+}
+
+.animate-halo-pulse {
+  animation: halo-pulse 2.6s ease-in-out infinite;
+}
+
+/* Subtle optical lens glint */
+@keyframes flare-breathe {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.95) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+
+.animate-flare-breathe {
+  animation: flare-breathe 5.2s ease-in-out infinite;
+}
+
+/* 21st.dev-inspired Border Beam conic rotation */
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-spin var(--beam-duration, 9s) linear infinite;
+}
+
+/* 21st.dev-inspired Shimmer sweep */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Soft horizontal fade mask for dual marquee strips */
+.marquee-fade-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+/* Floating lavender glass button gradient */
+.violet-glass-surface {
+  background: radial-gradient(circle at 22% 18%, #CFC9FF 0%, #9E94FF 42%, #867BFF 78%, #A9A0FF 100%);
+  box-shadow:
+    0 24px 54px -18px rgba(120, 108, 255, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.violet-glass-card {
+  background: linear-gradient(145deg, rgba(168, 160, 255, 0.88) 0%, rgba(139, 130, 255, 0.92) 55%, rgba(182, 174, 255, 0.84) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 28px 60px -22px rgba(105, 94, 240, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.frosted-glass {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.16);
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-marquee-reverse,
+  .animate-halo-pulse,
+  .animate-flare-breathe {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
